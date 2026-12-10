@@ -159,7 +159,7 @@ backend/src/main/java/com/rogerjosemaria/docker_manager/
 
 ## Development
 
-Contributions are welcome. Create a branch for your changes, keep updates focused, and verify Docker-related behavior locally before opening a pull request.
+Contributions are welcome. Create a branch for your changes, keep updates focused, and verify Docker-related behavior locally before opening a pull request. Do not forget to check Docker Java documentation on GitHub for more guidence on contributing.
 
 Build and test:
 
