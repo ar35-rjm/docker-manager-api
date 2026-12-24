@@ -8,6 +8,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 
 import com.github.dockerjava.api.DockerClient;
 import com.github.dockerjava.core.DefaultDockerClientConfig;
@@ -24,6 +25,7 @@ public class DockerClientConfig {
     private String dockerSocketPath;
 
     @Bean
+    @Primary
     public DockerClient dockerClient() {
         DefaultDockerClientConfig.Builder configBuilder = DefaultDockerClientConfig
                 .createDefaultConfigBuilder();
@@ -45,6 +47,32 @@ public class DockerClientConfig {
                 .build();
 
         // Pass built 'config' (not 'configBuilder')
+        return DockerClientImpl.getInstance(config, httpClient);
+    }
+
+    /**
+     * Separate client for the long-lived event stream. No response timeout is
+     * set, so an idle stream (no container activity) is not cut off after the
+     * 45s used for regular requests. It also keeps the stream from occupying
+     * a connection in the main client's pool.
+     */
+    @Bean
+    public DockerClient dockerEventsClient() {
+        DefaultDockerClientConfig.Builder configBuilder = DefaultDockerClientConfig
+                .createDefaultConfigBuilder();
+        if (this.dockerSocketPath != null && !this.dockerSocketPath.isBlank()) {
+            configBuilder.withDockerHost(this.dockerSocketPath)
+                         .withDockerTlsVerify(false);
+        }
+        DefaultDockerClientConfig config = configBuilder.build();
+
+        DockerHttpClient httpClient = new ZerodepDockerHttpClient.Builder()
+                .dockerHost(config.getDockerHost())
+                .sslConfig(config.getSSLConfig())
+                .maxConnections(2)
+                .connectionTimeout(Duration.ofSeconds(30))
+                .build();
+
         return DockerClientImpl.getInstance(config, httpClient);
     }
 
