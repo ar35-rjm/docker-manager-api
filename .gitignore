@@ -30,10 +30,10 @@ build/
 !**/src/test/**/build/
 
 ### VS Code ###
-../.vscode/
+.vscode/
 
 ### Dependency directories ###
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -43,11 +43,11 @@ build/
 !.yarn/versions
 
 ### Testing ###
-/coverage
+coverage/
 
 ### Next.js ###
-/.next/
-/out/
+frontend/.next/
+frontend/out/
 
 ### Prodution ###
 /build
