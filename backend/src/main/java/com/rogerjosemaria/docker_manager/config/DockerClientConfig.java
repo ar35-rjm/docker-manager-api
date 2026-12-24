@@ -13,7 +13,7 @@ import com.github.dockerjava.api.DockerClient;
 import com.github.dockerjava.core.DefaultDockerClientConfig;
 //import com.github.dockerjava.core.DockerClientBuilder;
 import com.github.dockerjava.core.DockerClientImpl;
-import com.github.dockerjava.httpclient5.ApacheDockerHttpClient;
+import com.github.dockerjava.zerodep.ZerodepDockerHttpClient;
 import com.github.dockerjava.transport.DockerHttpClient;
 
 @Configuration
@@ -35,8 +35,8 @@ public class DockerClientConfig {
 
         DefaultDockerClientConfig config = configBuilder.build();
 
-        // Build ApacheDockerHttpClient with explicit timeouts
-        DockerHttpClient httpClient = new ApacheDockerHttpClient.Builder()
+        // Build the HTTP client with explicit timeouts
+        DockerHttpClient httpClient = new ZerodepDockerHttpClient.Builder()
                 .dockerHost(config.getDockerHost())
                 .sslConfig(config.getSSLConfig())
                 .maxConnections(100)
