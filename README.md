@@ -12,6 +12,7 @@ Docker Manager is a Spring Boot REST API that talks to the Docker daemon directl
 - Listing, filtering, and searching images
 - Pulling images asynchronously with progress tracking
 - Removing images and listing containers that use a given image
+- Streaming live container events (Server-Sent Events) with alerting for crashes, OOM kills, failing health checks and crash loops
 
 ## Requirements
 
@@ -128,6 +129,31 @@ curl -X POST http://localhost:8080/api/v1/container/<container-id>/stop
 curl -X POST http://localhost:8080/api/v1/container/<container-id>
 ```
 
+### Events
+
+| Method | Endpoint | Usage |
+| --- | --- | --- |
+| `GET` | `/api/v1/events` | Live container events as Server-Sent Events (`text/event-stream`) |
+| `GET` | `/api/v1/events/recent` | Last 200 events, newest first (kept in memory) |
+
+The stream sends two named events: `status` (`{"daemon": true}` when the Docker daemon is reachable) and `container`. Each `container` event is already classified:
+
+| Severity | When |
+| --- | --- |
+| `CRITICAL` | Container crashed (non-zero exit), was killed for running out of memory, its health check turned `unhealthy`, or it died 3+ times within a minute (`crash-loop`, at most one alert per 5 min) |
+| `WARNING` | Container exited with code 0 without being stopped |
+| `INFO` | Start, intentional stop/kill, restart, create, remove, pause, `healthy` |
+
+```bash
+curl -N http://localhost:8080/api/v1/events
+```
+
+```text
+event:container
+id:1798066673236419330-147cb4946c2d-die
+data:{"id":"…","containerId":"147cb4946c2d…","name":"api-1","image":"my/api:latest","action":"die","severity":"CRITICAL","message":"crashed (exit code 7)","exitCode":7,"time":1798066673236}
+```
+
 ### Error responses
 
 Docker daemon errors are mapped to meaningful HTTP status codes by a global exception handler:
@@ -159,14 +185,17 @@ backend/src/main/java/com/rogerjosemaria/docker_manager/
 
 ## Development
 
-Contributions are welcome. Create a branch for your changes, keep updates focused, and verify Docker-related behavior locally before opening a pull request. Do not forget to check Docker Java documentation on GitHub for more guidence on contributing.
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: branch from `staging`, follow [Conventional Commits](https://www.conventionalcommits.org/), and open your pull request against `staging`; only releases go to `main`. Check the [docker-java documentation](https://github.com/docker-java/docker-java) for Docker API details.
 
-Build and test:
+Build and test (the same checks CI runs):
 
 ```bash
 cd backend
-mvn test
-mvn package
+mvn -B verify          # needs Java 21
+
+cd ../frontend
+npm ci
+npm run lint && npm run typecheck && npm run build
 ```
 
 ## Troubleshooting
