@@ -1,0 +1,41 @@
+name: Bug report
+description: Something doesn't work as documented.
+title: "fix(<scope>): <short description>"
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the title in the form `fix(<scope>): <short description>`, lowercase, no trailing period.
+        Scopes: `backend`, `frontend`, `api`, `containers`, `images`, `events`, `ui`, `ci`, `docs`.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the backend with `mvn spring-boot:run`
+        2. Open /containers
+        3. Click "Stop" on a running container
+        4. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error response
+      description: API logs, browser console output, or the JSON error body. Remove secrets.
+      render: shell
+  - type: input
+    id: versions
+    attributes:
+      label: Environment
+      placeholder: "Linux, Docker 29.10, Java 21, Node 22, commit abc1234"
+    validations:
+      required: true

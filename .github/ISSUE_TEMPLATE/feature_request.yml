@@ -1,0 +1,34 @@
+name: Feature request
+description: Propose a new capability or an improvement.
+title: "feat(<scope>): <short description>"
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the title in the form `feat(<scope>): <short description>`, lowercase, no trailing period.
+        Scopes: `backend`, `frontend`, `api`, `containers`, `images`, `events`, `ui`, `ci`, `docs`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Endpoints, UI changes, configuration. Sketches welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to implement this myself
