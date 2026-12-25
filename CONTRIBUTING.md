@@ -101,7 +101,8 @@ feat(events): send alerts to a slack webhook
 2. Keep the PR focused: one issue per PR.
 3. Open the PR **against `staging`**. Title: `<type>(<scope>): <subject>`. CI checks the title format too.
 4. Fill in the template, link the issue (`Closes #12`), add screenshots for UI changes.
-5. CI must be green and one approval is required.
+5. All required checks must pass and review conversations must be resolved. No approval is required
+   while the project has a single maintainer; this will become one approval once there are more.
 6. PRs into `staging` are **squash-merged**, so the PR title becomes the commit on `staging`.
 
 ### Releases (`staging` → `main`)
@@ -148,11 +149,14 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 
 Dependabot opens weekly dependency PRs against `staging`.
 
-## Recommended repository settings (maintainers)
+## Repository settings (maintainers)
 
-Branch protection can't be stored in the repository, so set it under **Settings → Branches** (or as rulesets):
+Branch protection lives in GitHub, not in the repository. Current configuration:
 
-- **`main`**: require a PR, 1 approval, the status checks `Backend · build & test`, `Frontend · lint, typecheck & build`, `Branch policy`, `PR title` and `Commit messages`, and up-to-date branches. Block force pushes and deletion.
-- **`staging`**: the same required checks, and block force pushes.
+- **`main`** and **`staging`**: changes only through a PR; required checks `Backend · build & test`,
+  `Frontend · lint, typecheck & build`, `Branch policy`, `PR title` and `Commit messages`; branches must be
+  up to date; conversations must be resolved; force pushes and deletion are blocked. No approval is
+  required (single maintainer), and admins can bypass in an emergency.
 - **Default branch**: `staging`, so new PRs target it automatically.
-- **Merge buttons**: allow squash (work → `staging`) and merge commits (`staging` → `main`).
+- **Merge buttons**: squash (work → `staging`) and merge commits (`staging` → `main`); rebase merging is off.
+  Head branches are deleted automatically after merging.
