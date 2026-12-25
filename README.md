@@ -1,5 +1,9 @@
 # Docker Manager
 
+[![CI](https://github.com/ar35-rjm/docker-manager-api/actions/workflows/ci.yml/badge.svg?branch=staging)](https://github.com/ar35-rjm/docker-manager-api/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ar35-rjm/docker-manager-api?sort=semver)](https://github.com/ar35-rjm/docker-manager-api/releases)
+[![semantic-release: conventionalcommits](https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release)](https://github.com/semantic-release/semantic-release)
+
 A lightweight project for managing Docker resources from a single place.
 
 ## Overview
@@ -185,7 +189,7 @@ backend/src/main/java/com/rogerjosemaria/docker_manager/
 
 ## Development
 
-Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: branch from `staging`, follow [Conventional Commits](https://www.conventionalcommits.org/), and open your pull request against `staging`; only releases go to `main`. Check the [docker-java documentation](https://github.com/docker-java/docker-java) for Docker API details.
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: branch from `staging`, follow [Conventional Commits](https://www.conventionalcommits.org/), and open your pull request against `staging`; only releases go to `main`. Versions follow [Semantic Versioning](https://semver.org/) and are released automatically from the commit history (see [Versioning](CONTRIBUTING.md#versioning)). Check the [docker-java documentation](https://github.com/docker-java/docker-java) for Docker API details.
 
 Build and test (the same checks CI runs):
 
