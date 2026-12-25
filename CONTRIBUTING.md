@@ -106,7 +106,30 @@ feat(events): send alerts to a slack webhook
 
 ### Releases (`staging` → `main`)
 
-Open a PR from `staging` to `main` titled `chore(release): <version or date>`. Merge it with a **merge commit** (not squash), so `main` and `staging` share history.
+Open a PR from `staging` to `main` titled `chore(release): promote staging`. Merge it with a **merge commit** (not squash), so `main` and `staging` share history and every commit stays visible to the release tooling.
+
+## Versioning
+
+The project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`). Versions are never
+chosen by hand: on every push to `main`, the `Release` workflow runs
+[semantic-release](https://semantic-release.gitbook.io/), which reads the commits since the last tag and:
+
+| Commits since the last release                         | Bump  | Example           |
+| ------------------------------------------------------ | ----- | ----------------- |
+| `BREAKING CHANGE:` footer or `!` (`feat(api)!: …`)     | major | `1.4.2` → `2.0.0` |
+| `feat`                                                 | minor | `1.4.2` → `1.5.0` |
+| `fix`, `perf`, `refactor`, `revert`                    | patch | `1.4.2` → `1.4.3` |
+| only `docs`, `style`, `test`, `build`, `ci`, `chore`   | none  | no release        |
+
+It then creates the `vX.Y.Z` tag and a GitHub Release with generated notes, and comments on the issues and
+PRs it includes. Configuration: `.releaserc.json`.
+
+- **Git tags are the source of truth.** The versions in `backend/pom.xml` and `frontend/package.json` are
+  not updated by releases (`main` is protected, so CI does not commit to it).
+- We are in `0.x`: the API can still change. `1.0.0` is cut deliberately, with a commit carrying a
+  `BREAKING CHANGE:` footer that describes the stable API.
+- Since releases are computed from commit messages, the PR title (which becomes the squash commit) matters:
+  pick the type that matches the user-visible effect.
 
 ### Hotfixes
 

@@ -1,0 +1,40 @@
+name: Release
+
+# main only changes through protected PRs whose CI already passed,
+# so every push to main is a release candidate.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write       # create the tag and the GitHub Release
+  issues: write         # comment on issues fixed by the release
+  pull-requests: write  # comment on PRs included in the release
+
+jobs:
+  release:
+    name: Semantic release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # full history and tags to compute the next version
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          npx --yes
+          -p semantic-release@24
+          -p conventional-changelog-conventionalcommits@8
+          semantic-release
