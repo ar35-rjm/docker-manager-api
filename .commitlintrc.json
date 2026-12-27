@@ -1,0 +1,12 @@
+{
+  "extends": ["@commitlint/config-conventional"],
+  "rules": {
+    "scope-enum": [
+      1,
+      "always",
+      ["backend", "frontend", "api", "containers", "images", "events", "ui", "ci", "deps", "docs", "release"]
+    ],
+    "header-max-length": [2, "always", 100],
+    "body-max-line-length": [1, "always", 100]
+  }
+}

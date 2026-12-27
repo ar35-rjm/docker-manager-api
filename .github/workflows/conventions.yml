@@ -1,0 +1,83 @@
+name: Conventions
+
+# Enforces the workflow described in CONTRIBUTING.md:
+#   - PRs into main come only from staging (releases) or hotfix/* branches
+#   - PR titles and every commit follow Conventional Commits
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main, staging]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: conventions-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  branch-policy:
+    name: Branch policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source and target branches
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          echo "PR: ${HEAD_REF} -> ${BASE_REF}"
+          if [ "$BASE_REF" = "main" ]; then
+            case "$HEAD_REF" in
+              staging|hotfix/*) echo "OK: allowed into main." ;;
+              *)
+                echo "::error title=Wrong target branch::PRs into main must come from 'staging' (release) or 'hotfix/*'. Retarget this PR to 'staging'."
+                exit 1 ;;
+            esac
+          else
+            case "$HEAD_REF" in
+              main) echo "OK: syncing main back into staging." ;;
+              feat/*|fix/*|docs/*|refactor/*|perf/*|test/*|build/*|ci/*|chore/*|style/*|revert/*|hotfix/*|dependabot/*)
+                echo "OK: branch name follows the convention." ;;
+              *)
+                echo "::error title=Branch name::Name branches <type>/<issue>-<short-description>, e.g. feat/12-container-logs. See CONTRIBUTING.md."
+                exit 1 ;;
+            esac
+          fi
+
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+          requireScope: false
+          subjectPattern: ^[a-z].+[^.]$
+          subjectPatternError: |
+            The subject "{subject}" must start with a lowercase letter and must not end with a period.
+
+  commits:
+    name: Commit messages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: wagoid/commitlint-github-action@v6
+        with:
+          configFile: .commitlintrc.json

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/ar35-rjm/docker-manager-api/blob/main/CONTRIBUTING.md
+    about: Branching, commit and issue conventions.

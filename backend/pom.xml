@@ -69,10 +69,12 @@
             <version>3.3.6</version>
         </dependency>
 
-        <!-- Docker Java Transport HttpClient 5 -->
+        <!-- Docker Java Transport (zerodep): ships a shaded Apache HttpClient 5,
+             so Spring Boot's managed httpclient5 version (5.6.x) can't break
+             unix-socket connections the way it does for transport-httpclient5. -->
         <dependency>
             <groupId>com.github.docker-java</groupId>
-            <artifactId>docker-java-transport-httpclient5</artifactId>
+            <artifactId>docker-java-transport-zerodep</artifactId>
             <version>3.3.6</version>
         </dependency>
 
