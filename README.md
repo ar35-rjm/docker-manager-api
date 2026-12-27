@@ -3,6 +3,7 @@
 [![CI](https://github.com/ar35-rjm/docker-manager-api/actions/workflows/ci.yml/badge.svg?branch=staging)](https://github.com/ar35-rjm/docker-manager-api/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ar35-rjm/docker-manager-api?sort=semver)](https://github.com/ar35-rjm/docker-manager-api/releases)
 [![semantic-release: conventionalcommits](https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release)](https://github.com/semantic-release/semantic-release)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
 A lightweight project for managing Docker resources from a single place.
 
@@ -211,4 +212,4 @@ npm run lint && npm run typecheck && npm run build
 
 ## License
 
-No license has been specified yet.
+This project is licensed under the [Apache License 2.0](LICENSE).
