@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.rogerjosemaria</groupId>
@@ -64,12 +64,12 @@
         <dependency>
             <groupId>com.github.docker-java</groupId>
             <artifactId>docker-java-api</artifactId>
-            <version>3.3.6</version>
+            <version>3.7.1</version>
         </dependency>
         <dependency>
             <groupId>com.github.docker-java</groupId>
             <artifactId>docker-java-core</artifactId>
-            <version>3.3.6</version>
+            <version>3.7.1</version>
         </dependency>
 
         <!-- Docker Java Transport (zerodep): ships a shaded Apache HttpClient 5,
@@ -78,14 +78,14 @@
         <dependency>
             <groupId>com.github.docker-java</groupId>
             <artifactId>docker-java-transport-zerodep</artifactId>
-            <version>3.3.6</version>
+            <version>3.7.1</version>
         </dependency>
 
         <!-- Required JNA dependency for Unix Socket connection -->
         <dependency>
             <groupId>net.java.dev.jna</groupId>
             <artifactId>jna</artifactId>
-            <version>5.14.0</version>
+            <version>5.19.1</version>
         </dependency>
     </dependencies>
 
